@@ -48,6 +48,7 @@ jobs:
     steps:
       - name: Guard destroy confirmation
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'destroy'
+        working-directory: .
         env:
           CONFIRM_DESTROY: ${{ inputs.confirm_destroy }}
         shell: bash
